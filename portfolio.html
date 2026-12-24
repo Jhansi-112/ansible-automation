@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ansible Build Server Automation - Portfolio</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#23405a;line-height:1.65;background:linear-gradient(160deg,#e3f6ee 0%,#e6f0ff 45%,#fdeedf 100%);background-attachment:fixed}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 26s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:46vw;height:46vw;left:-12vw;top:-10vw;background:#b9ecd6}
+.bg i:nth-child(2){width:40vw;height:40vw;right:-10vw;top:25vh;background:#c9d9ff;animation-delay:-8s}
+.bg i:nth-child(3){width:38vw;height:38vw;left:25vw;bottom:-18vw;background:#ffd9bd;animation-delay:-15s}
+@keyframes drift{to{transform:translate(5vw,4vh) scale(1.12)}}
+nav{position:sticky;top:0;z-index:10;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:10px 18px;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);border-bottom:1px solid #d6e3ee}
+nav b{margin-right:10px}nav a{color:#23405a;text-decoration:none;font-weight:700;padding:4px 10px;border-radius:99px;background:#eef5fb;font-size:.9rem}nav a:hover{background:#ff7a59;color:#fff}
+main{max-width:1040px;margin:0 auto;padding:22px 16px 60px}
+.hero img,.card>img{width:100%;display:block;border-radius:18px}
+.card{background:rgba(255,255,255,.82);border:2px solid #fff;box-shadow:0 10px 30px rgba(35,64,90,.12);border-radius:24px;padding:26px 28px;margin:26px 0}
+h2{margin:0 0 10px;font-size:1.7rem}h3{margin:22px 0 8px}small{font-weight:400;color:#678}
+img{max-width:100%}.card>img{margin:12px 0}
+.reveal{opacity:0;transform:translateY(22px);transition:.7s}.reveal.in{opacity:1;transform:none}
+.stephead{display:flex;gap:16px;align-items:center;margin-bottom:8px}
+.num{width:54px;height:54px;border-radius:50%;background:#ff7a59;color:#fff;font-weight:800;font-size:1.6rem;display:grid;place-items:center;border:4px solid #23405a;flex:none}
+.pill{display:inline-block;padding:2px 12px;border-radius:99px;background:#3b82f6;color:#fff;font-weight:700;font-size:.85rem}.pill.alt{background:#2eb88f;font-family:ui-monospace,Menlo,Consolas,monospace}
+.code{border-radius:14px;overflow:hidden;margin:12px 0;background:#1f2a37;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.cap{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#2b3a4b;color:#cfe0f0;font-weight:600;font-size:.9rem}
+.file .cap{background:#3a4a73}.out .cap{background:#2f5d4a}
+pre{margin:0;padding:14px 16px;overflow:auto;color:#e7f1fb;font:.88rem/1.55 ui-monospace,Menlo,Consolas,monospace}
+.copy{border:0;border-radius:8px;padding:4px 12px;background:#ffb703;color:#23405a;font-weight:700;cursor:pointer}
+code{background:#e8f0f8;padding:1px 6px;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.tip{background:#fff6dc;border-left:6px solid #ffb703;padding:10px 14px;border-radius:10px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem}th,td{padding:9px 12px;border-bottom:1px solid #dbe6f0;text-align:left;vertical-align:top}th{background:#eaf3fb}
+.err th{background:#ffe6dd}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:16px}
+figure{margin:0}figure img{width:100%;border-radius:12px;transition:.3s}figure img:hover{transform:scale(1.02)}
+figcaption{text-align:center;color:#567;font-size:.85rem;margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.tile{background:linear-gradient(135deg,#f1fbf6,#eef4ff);border-radius:16px;padding:12px 16px;border:1px solid #dbe9f3}.tile h4{margin:0 0 4px}.tile p{margin:0}
+.topics span{display:inline-block;margin:3px;padding:3px 12px;border-radius:99px;background:#e7f0ff;font-weight:600;font-size:.85rem}
+.btn{display:inline-block;padding:10px 20px;border-radius:99px;background:#23405a;color:#fff;text-decoration:none;font-weight:700}.btn:hover{background:#ff7a59}
+.note{color:#678;font-size:.9rem}footer{text-align:center;padding:30px;color:#567}
+@media(max-width:600px){.shots{grid-template-columns:1fr}.card{padding:18px}}
+section.card{scroll-margin-top:70px}
+</style></head><body><div class="bg"><i></i><i></i><i></i></div><nav id="nav"><b>Ansible Portfolio</b><a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a><a href="#s5">5</a><a href="#s6">6</a><a href="#s7">7</a><a href="#s8">8</a><a href="#s9">9</a><a href="#s10">10</a><a href="#jira">Jira</a><a href="#theory">Theory</a></nav><main><header class="hero reveal"><img src="assets/diagrams/hero.svg" alt="Ansible build server automation"></header><section class="card reveal" id="overview"><h2>Project overview</h2><h3>The problem</h3><p>A new server is empty. To use it as a build server, someone must log in and install Java, Maven and Docker by hand, then set them up. By hand it is slow, easy to get wrong, and two servers never end up exactly the same.</p><h3>The idea: configuration management</h3><p>You write down how the server should look, in files. A tool reads the files and makes the server match. The files live in Git, so every change is saved, reviewed and can be repeated.</p><h3>The solution: Ansible</h3><p><strong>Ansible</strong> is a free automation tool. It runs on one machine (the control node), logs in to other servers over <strong>SSH</strong>, and changes only what is not already correct. Nothing needs to be installed on the server first.</p><h3>What this project builds</h3><ul><li>One playbook, <code>build_server.yml</code>, that turns a blank <strong>Ubuntu 24.04 EC2</strong> server into a <strong>build server</strong>.</li><li>Three roles: <strong>Java 17</strong>, <strong>Maven</strong> and <strong>Docker</strong>. Docker uses a template and a handler.</li><li>A safe setup: own SSH key, and <code>.gitignore</code> blocks keys and secrets.</li><li>A real team workflow: every step is a <strong>Jira ticket</strong>, a <strong>Git branch</strong>, a short <strong>commit</strong> and a <strong>pull request</strong>.</li></ul><h3>Result</h3><p>One command sets up the whole server. Run it again and nothing changes (<code>changed=0</code>). That is <strong>idempotency</strong>.</p><p><a class="btn" href="https://github.com/Jhansi-112/ansible-automation">View the GitHub repo</a></p></section><section class="card reveal"><h2>Tools used</h2><img src="assets/diagrams/tools.svg" alt="Tools"><p class="topics"><span>ansible</span><span>aws-ec2</span><span>ubuntu</span><span>wsl</span><span>git</span><span>github</span><span>jira</span><span>vscode</span><span>java</span><span>openjdk-17</span><span>maven</span><span>docker</span><span>jinja2</span><span>yaml</span><span>ssh</span><span>devops</span><span>configuration-management</span><span>infrastructure-automation</span><span>idempotency</span><span>ansible-roles</span></p></section><section class="card reveal"><h2>Architecture</h2><img src="assets/diagrams/architecture.svg" alt="Architecture"><p>My laptop is the <strong>control node</strong>. It sends Ansible instructions over <strong>SSH</strong> to the <strong>managed node</strong> (an EC2 server). Code is in GitHub, and work is tracked in Jira.</p></section><section class="card reveal"><h2>Project flow</h2><img src="assets/diagrams/workflow.svg" alt="Workflow"><ol><li>Plan the work in Jira (ticket)</li><li>Make a branch named with the ticket</li><li>Write the code (roles, templates)</li><li>Check: syntax-check, then run</li><li>Run again to prove idempotency</li><li>git status, commit, push</li><li>Pull request, merge, Jira Done</li></ol></section><section class="card reveal" id="theory"><h2>Ansible theory in simple words</h2><div class="grid"><div class="tile"><h4>Control node and managed node</h4><p>Ansible runs on one machine (the <strong>control node</strong>, my WSL Ubuntu) and configures other machines (the <strong>managed nodes</strong>, my EC2 server).</p></div><div class="tile"><h4>Agentless</h4><p>Nothing is installed on the server. Ansible logs in over SSH, runs small Python modules, and removes them.</p></div><div class="tile"><h4>Inventory</h4><p>A list of servers, grouped by name. Mine is <code>[build_servers]</code>.</p></div><div class="tile"><h4>Playbook and roles</h4><p>A playbook says <em>which servers</em> and <em>which roles</em>. A role holds the tasks, variables and templates for one job (Java, Maven, Docker).</p></div><div class="tile"><h4>Idempotency</h4><p>Run it 1 time or 100 times, the result is the same. The second run shows <code>changed=0</code>.</p></div><div class="tile"><h4>Templates (Jinja2)</h4><p>Files with variables, like <code>{{ java_home }}</code>. Ansible fills them in and copies them to the server.</p></div><div class="tile"><h4>Handlers</h4><p>Tasks that run only when another task changed something, for example restart Docker only when <code>daemon.json</code> changed.</p></div><div class="tile"><h4>Tags</h4><p>Labels so I can run a part only: <code>--tags docker</code>.</p></div><div class="tile"><h4>Variable priority</h4><p>Command line <code>-e</code> beats role vars, which beat <code>defaults</code>. I keep values in <code>defaults</code> so they are easy to override.</p></div><div class="tile"><h4>Safe checks</h4><p><code>--syntax-check</code> finds typing mistakes. <code>--check --diff</code> shows what would change without changing it.</p></div></div></section><section class="card reveal" id="jira"><h2>Jira: how I managed the work</h2><p>One <strong>Epic</strong> and one <strong>Task</strong> per step, all assigned to me. Each moved To Do → In Progress → Done with a progress comment and a review comment.</p><img src="assets/diagrams/jira-board.svg" alt="Jira board diagram"><img src="assets/diagrams/jira-flow.svg" alt="Jira to GitHub flow"><table><tr><th>Ticket</th><th>Type</th><th>Work</th></tr><tr><td><b>ANS-1</b></td><td>Epic</td><td>Ansible Build Server Automation</td></tr><tr><td><b>ANS-2</b></td><td>Step 1</td><td>Controller and first push</td></tr><tr><td><b>ANS-3</b></td><td>Step 2</td><td>AWS EC2 server</td></tr><tr><td><b>ANS-4</b></td><td>Step 3</td><td>SSH with the .pem key</td></tr><tr><td><b>ANS-5</b></td><td>Step 4</td><td>Own ed25519 SSH key</td></tr><tr><td><b>ANS-6</b></td><td>Step 5</td><td>ansible.cfg, inventory.ini, .gitignore</td></tr><tr><td><b>ANS-7</b></td><td>Step 6</td><td>Ping test</td></tr><tr><td><b>ANS-8</b></td><td>Step 7</td><td>Java and Maven roles</td></tr><tr><td><b>ANS-9</b></td><td>Step 8</td><td>Docker role</td></tr><tr><td><b>ANS-10</b></td><td>Step 9</td><td>Test, README, PR merge</td></tr><tr><td><b>ANS-11</b></td><td>Clean-up</td><td>Remove extra files from repo</td></tr></table><p class="note">The board picture is a diagram of my workflow.</p></section><section class="card step reveal" id="s1"><div class="stephead"><span class="num">1</span><div><h2>Controller and first push</h2><span class="pill">ANS-2</span> <span class="pill alt">ANS-2 Add first README</span></div></div><img class="diag" src="assets/diagrams/step-1.svg" alt="Step 1"><p class="why"><strong>Why:</strong> The control node is the machine where Ansible runs. I use Ubuntu on WSL (Windows Subsystem for Linux). I also connect Git to GitHub here, so every later step can be pushed.</p><div class="code"><div class="cap">Check the tools<button class="copy">Copy</button></div><pre>ansible --version
+git --version
+python3 --version</pre></div><div class="tip">💡 If a tool is missing, install it: <code>sudo apt update &amp;&amp; sudo apt install -y ansible git</code></div><div class="code"><div class="cap">Tell Git who I am (use your own name and email)<button class="copy">Copy</button></div><pre>git config --global user.name &quot;Your Name&quot;
+git config --global user.email &quot;&lt;your-email&gt;&quot;
+git config --global init.defaultBranch main</pre></div><div class="code"><div class="cap">Clone my empty repo and open it in VS Code<button class="copy">Copy</button></div><pre>cd ~
+git clone https://github.com/Jhansi-112/ansible-automation.git
+cd ansible-automation
+code .</pre></div><div class="code"><div class="cap">Add a first note, check, commit and push<button class="copy">Copy</button></div><pre>echo &quot;# ansible-automation&quot; &gt; README.md
+git status
+git add README.md
+git commit -m &quot;ANS-2 Add first README&quot;
+git push -u origin main</pre></div><p>GitHub asks for a username and a <strong>personal access token</strong> (not your password). Create it in GitHub → Settings → Developer settings. Never paste it in a file or in the repo.</p><h3>Screenshots <small>(commands highlighted)</small></h3><div class="shots"><figure><img loading="lazy" src="assets/screenshots/s01-versions-and-git-config.webp" alt="Tool versions and Git setup"><figcaption>Tool versions and Git setup</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s01-clone-and-open-vscode.webp" alt="Clone the repo and open VS Code"><figcaption>Clone the repo and open VS Code</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s01-readme-note-and-status.webp" alt="First file and git status"><figcaption>First file and git status</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s01-first-push.webp" alt="First push to GitHub"><figcaption>First push to GitHub</figcaption></figure></div><h3>Errors and fixes</h3><table class="err"><tr><th>Problem</th><th>Fix</th></tr><tr><td>sudo asked for a password and I typed it wrong</td><td>In WSL the password is hidden while you type. Type it slowly and press Enter. After 3 wrong tries, run the command again.</td></tr><tr><td>Push asked for a password and failed</td><td>GitHub no longer accepts account passwords. Use a personal access token as the password.</td></tr></table></section><section class="card step reveal" id="s2"><div class="stephead"><span class="num">2</span><div><h2>AWS EC2 server</h2><span class="pill">ANS-3</span> <span class="pill alt">No code change (console work only)</span></div></div><img class="diag" src="assets/diagrams/step-2.svg" alt="Step 2"><p class="why"><strong>Why:</strong> Ansible needs a machine to configure. This is the managed node: a small Ubuntu server on AWS EC2 (free tier). Ansible will connect to it over SSH.</p><table><tr><th>Setting</th><th>Value</th></tr><tr><td>Name</td><td>build-server</td></tr><tr><td>Image (AMI)</td><td>Ubuntu Server 24.04 LTS</td></tr><tr><td>Instance type</td><td>t3.micro (free tier)</td></tr><tr><td>Key pair</td><td>New key pair, type RSA, format .pem, name <code>ansible-key</code></td></tr><tr><td>Network</td><td>Allow SSH (port 22) from <strong>My IP</strong> only</td></tr><tr><td>Storage</td><td>8 GB</td></tr></table><p>Click <strong>Launch instance</strong>. Wait until the status shows <strong>Running</strong> and <strong>3/3 checks passed</strong>. Copy the <strong>Public IPv4 address</strong>. It is used in later commands as <code>&lt;SERVER_PUBLIC_IP&gt;</code>.</p><div class="tip">💡 Download the <code>.pem</code> key only once. AWS does not let you download it again. Keep it out of Git.</div><h3>Screenshots <small>(commands highlighted)</small></h3><div class="shots"><figure><img loading="lazy" src="assets/screenshots/s02-ec2-running.webp" alt="Instance running with all checks passed"><figcaption>Instance running with all checks passed</figcaption></figure></div><h3>Errors and fixes</h3><table class="err"><tr><th>Problem</th><th>Fix</th></tr><tr><td>Public IP changes after stop and start</td><td>Use the new IP in <code>inventory.ini</code>. An Elastic IP keeps it fixed, but it is not needed for this project.</td></tr><tr><td>Cannot connect later from another network</td><td>The security group only allows My IP. Update the rule to your current IP.</td></tr></table></section><section class="card step reveal" id="s3"><div class="stephead"><span class="num">3</span><div><h2>SSH with the .pem key</h2><span class="pill">ANS-4</span> <span class="pill alt">No code change</span></div></div><img class="diag" src="assets/diagrams/step-3.svg" alt="Step 3"><p class="why"><strong>Why:</strong> Ansible logs in with SSH. First I prove that I can log in by hand using the AWS key. If SSH does not work by hand, Ansible will not work either.</p><div class="code"><div class="cap">Keep the key in ~/.ssh and lock it<button class="copy">Copy</button></div><pre>mkdir -p ~/.ssh
+cp /path/to/downloaded-key.pem ~/.ssh/ansible-key.pem
+chmod 400 ~/.ssh/ansible-key.pem</pre></div><div class="code"><div class="cap">Log in to the server<button class="copy">Copy</button></div><pre>ssh -i ~/.ssh/ansible-key.pem ubuntu@&lt;SERVER_PUBLIC_IP&gt;</pre></div><p>Type <code>yes</code> for the first-time question. You will see the Ubuntu welcome text and a prompt like <code>ubuntu@ip-…:~$</code>. Type <code>exit</code> to come back.</p><h3>Screenshots <small>(commands highlighted)</small></h3><div class="shots"><figure><img loading="lazy" src="assets/screenshots/s03-ssh-with-pem.webp" alt="First login with the AWS key"><figcaption>First login with the AWS key</figcaption></figure></div><h3>Errors and fixes</h3><table class="err"><tr><th>Problem</th><th>Fix</th></tr><tr><td><code>cp: cannot create regular file … Permission denied</code></td><td>An old read-only copy of the key already existed. Fix: <code>rm -f ~/.ssh/ansible-key.pem</code>, copy again, then <code>chmod 400</code>.</td></tr><tr><td><code>WARNING: UNPROTECTED PRIVATE KEY FILE</code></td><td>The key permission is too open. Run <code>chmod 400 ~/.ssh/ansible-key.pem</code>.</td></tr><tr><td><code>Connection timed out</code></td><td>Port 22 is blocked. Check the security group rule and the server IP.</td></tr><tr><td><code>Permission denied (publickey)</code></td><td>Wrong user or wrong key. On Ubuntu the user is <code>ubuntu</code>.</td></tr></table></section><section class="card step reveal" id="s4"><div class="stephead"><span class="num">4</span><div><h2>My own SSH key</h2><span class="pill">ANS-5</span> <span class="pill alt">No code change</span></div></div><img class="diag" src="assets/diagrams/step-4.svg" alt="Step 4"><p class="why"><strong>Why:</strong> Real teams do not share the cloud key. I make my own ed25519 key for Ansible, put its public half on the server, and keep the private half only on my machine.</p><div class="code"><div class="cap">Create the key pair (press Enter for no passphrase in this lab)<button class="copy">Copy</button></div><pre>ssh-keygen -t ed25519 -f ~/.ssh/ansible_ed25519 -C &quot;ansible-control&quot;</pre></div><div class="code"><div class="cap">Show the public key and copy it<button class="copy">Copy</button></div><pre>cat ~/.ssh/ansible_ed25519.pub</pre></div><div class="code"><div class="cap">On the server (logged in with the .pem key): add the public key<button class="copy">Copy</button></div><pre>echo &quot;&lt;PASTE_PUBLIC_KEY_HERE&gt;&quot; &gt;&gt; ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+exit</pre></div><div class="code"><div class="cap">Log in with my own key<button class="copy">Copy</button></div><pre>ssh -i ~/.ssh/ansible_ed25519 ubuntu@&lt;SERVER_PUBLIC_IP&gt;</pre></div><div class="tip">💡 Only the <code>.pub</code> file goes to the server. The file without <code>.pub</code> is private and never leaves your machine.</div><h3>Screenshots <small>(commands highlighted)</small></h3><div class="shots"><figure><img loading="lazy" src="assets/screenshots/s04-ssh-keygen.webp" alt="Create the ed25519 key"><figcaption>Create the ed25519 key</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s04-login-with-own-key.webp" alt="Login works with my own key"><figcaption>Login works with my own key</figcaption></figure></div><h3>Errors and fixes</h3><table class="err"><tr><th>Problem</th><th>Fix</th></tr><tr><td>Still asked for a password or <code>Permission denied (publickey)</code></td><td><code>authorized_keys</code> must be mode 600 and the pasted key must be on one single line.</td></tr><tr><td>Pasted key broke into two lines</td><td>Paste it again as one line. One key = one line.</td></tr></table></section><section class="card step reveal" id="s5"><div class="stephead"><span class="num">5</span><div><h2>Config files: ansible.cfg, inventory.ini, .gitignore</h2><span class="pill">ANS-6</span> <span class="pill alt">ANS-6 Add Ansible config files</span></div></div><img class="diag" src="assets/diagrams/step-5.svg" alt="Step 5"><p class="why"><strong>Why:</strong> <code>ansible.cfg</code> sets defaults, <code>inventory.ini</code> lists my servers, and <code>.gitignore</code> makes sure keys are never committed. This is the first real code push, done on a branch with a pull request.</p><div class="code"><div class="cap">Make a branch named after the Jira ticket<button class="copy">Copy</button></div><pre>git checkout -b ANS-6-config-files</pre></div><div class="code file"><div class="cap">📄 ansible.cfg<button class="copy">Copy</button></div><pre>[defaults]
+inventory = ./inventory.ini
+host_key_checking = False
+interpreter_python = auto_silent
+retry_files_enabled = False</pre></div><div class="code file"><div class="cap">📄 inventory.ini<button class="copy">Copy</button></div><pre>[build_servers]
+build-server ansible_host=&lt;SERVER_PUBLIC_IP&gt; ansible_user=ubuntu ansible_ssh_private_key_file=~/.ssh/ansible_ed25519</pre></div><div class="code file"><div class="cap">📄 .gitignore<button class="copy">Copy</button></div><pre>*.pem
+*.key
+*ed25519*
+id_rsa*
+*.retry
+.vault_pass</pre></div><div class="code"><div class="cap">Check before you commit. Every time.<button class="copy">Copy</button></div><pre>git status</pre></div><div class="code"><div class="cap">Commit with a short message and push<button class="copy">Copy</button></div><pre>git add ansible.cfg inventory.ini .gitignore
+git commit -m &quot;ANS-6 Add Ansible config files&quot;
+git push -u origin ANS-6-config-files</pre></div><p>Open the pull request on GitHub, merge it, then update the local main branch:</p><div class="code"><div class="cap">After the merge<button class="copy">Copy</button></div><pre>git checkout main
+git pull
+git branch -d ANS-6-config-files</pre></div><div class="tip">💡 Run <code>git status</code> and check that no <code>.pem</code> or key file is listed before every commit.</div><h3>Screenshots <small>(commands highlighted)</small></h3><div class="shots"><figure><img loading="lazy" src="assets/screenshots/s05-config-files-and-push.webp" alt="Files created and pushed"><figcaption>Files created and pushed</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s05-commit-and-push.webp" alt="Commit and push"><figcaption>Commit and push</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s05-amend-short-message.webp" alt="Short commit message after amend"><figcaption>Short commit message after amend</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s05-github-config-files.webp" alt="Files on GitHub"><figcaption>Files on GitHub</figcaption></figure></div><h3>Errors and fixes</h3><table class="err"><tr><th>Problem</th><th>Fix</th></tr><tr><td>My first commit message was too long</td><td>Rewrite it: <code>git commit --amend -m &quot;ANS-6 Add Ansible config files&quot;</code>, then <code>git push --force-with-lease</code>. <code>--force-with-lease</code> is safer than <code>--force</code>.</td></tr><tr><td>Deleted the local branch before the PR was merged</td><td>Git refuses with <code>-d</code>. Merge the PR first, pull, then delete.</td></tr></table></section><section class="card step reveal" id="s6"><div class="stephead"><span class="num">6</span><div><h2>Ping test</h2><span class="pill">ANS-7</span> <span class="pill alt">No code change</span></div></div><img class="diag" src="assets/diagrams/step-6.svg" alt="Step 6"><p class="why"><strong>Why:</strong> Before writing any role, I check that Ansible can reach the server. The <code>ping</code> module is not a network ping. It logs in over SSH and checks that Python works.</p><div class="code"><div class="cap">Ping the group<button class="copy">Copy</button></div><pre>ansible build_servers -m ping</pre></div><div class="code out"><div class="cap">Expected output</div><pre>build-server | SUCCESS =&gt; {
+    &quot;changed&quot;: false,
+    &quot;ping&quot;: &quot;pong&quot;
+}</pre></div><h3>Screenshots <small>(commands highlighted)</small></h3><div class="shots"><figure><img loading="lazy" src="assets/screenshots/s06-ansible-ping.webp" alt="SUCCESS and pong"><figcaption>SUCCESS and pong</figcaption></figure></div><h3>Errors and fixes</h3><table class="err"><tr><th>Problem</th><th>Fix</th></tr><tr><td><code>provided hosts list is empty</code></td><td>Ansible cannot see the inventory. Run commands from inside the project folder, where <code>ansible.cfg</code> is.</td></tr><tr><td><code>UNREACHABLE</code> / timeout</td><td>Wrong IP in <code>inventory.ini</code>, or the security group does not allow your current IP.</td></tr><tr><td><code>Permission denied (publickey)</code></td><td>Check <code>ansible_user=ubuntu</code> and the path of <code>ansible_ssh_private_key_file</code>.</td></tr></table></section><section class="card step reveal" id="s7"><div class="stephead"><span class="num">7</span><div><h2>Java and Maven roles</h2><span class="pill">ANS-8</span> <span class="pill alt">ANS-8 Add Java and Maven roles</span></div></div><img class="diag" src="assets/diagrams/step-7.svg" alt="Step 7"><p class="why"><strong>Why:</strong> A role is a clean folder for one job. Each role has <code>defaults</code> (variables), <code>tasks</code>, and <code>templates</code>. The playbook just lists the roles.</p><div class="code"><div class="cap">Make the roles, then remove the extra folders I do not use<button class="copy">Copy</button></div><pre>ansible-galaxy init java_role
+ansible-galaxy init maven_role
+rm -rf java_role/README.md java_role/tests maven_role/README.md maven_role/tests</pre></div><div class="code file"><div class="cap">📄 java_role/defaults/main.yml<button class="copy">Copy</button></div><pre>java_version: 17
+java_package: &quot;openjdk-{{ java_version }}-jdk&quot;
+java_arch: &quot;{{ &#x27;arm64&#x27; if ansible_architecture == &#x27;aarch64&#x27; else &#x27;amd64&#x27; }}&quot;
+java_home: &quot;/usr/lib/jvm/java-{{ java_version }}-openjdk-{{ java_arch }}&quot;</pre></div><div class="code file"><div class="cap">📄 java_role/tasks/main.yml<button class="copy">Copy</button></div><pre>- name: Install Java
+  apt:
+    name: &quot;{{ java_package }}&quot;
+    state: present
+    update_cache: yes
+    cache_valid_time: 3600
+  tags: install
+
+- name: Set JAVA_HOME
+  template:
+    src: java.sh.j2
+    dest: /etc/profile.d/java.sh
+    owner: root
+    group: root
+    mode: &quot;0644&quot;
+  tags: configure
+
+- name: Check Java version
+  command: java -version
+  register: java_check
+  changed_when: false
+  when: not ansible_check_mode
+  tags: verify
+
+- name: Show Java version
+  debug:
+    msg: &quot;{{ java_check.stderr_lines }}&quot;
+  when: not ansible_check_mode
+  tags: verify</pre></div><div class="code file"><div class="cap">📄 java_role/templates/java.sh.j2<button class="copy">Copy</button></div><pre># Managed by Ansible - do not edit by hand
+export JAVA_HOME={{ java_home }}
+export PATH=$JAVA_HOME/bin:$PATH</pre></div><div class="code file"><div class="cap">📄 maven_role/defaults/main.yml<button class="copy">Copy</button></div><pre>maven_package: maven</pre></div><div class="code file"><div class="cap">📄 maven_role/tasks/main.yml<button class="copy">Copy</button></div><pre>- name: Install Maven
+  apt:
+    name: &quot;{{ maven_package }}&quot;
+    state: present
+    update_cache: yes
+    cache_valid_time: 3600
+  tags: install
+
+- name: Check Maven version
+  command: mvn -version
+  register: maven_check
+  changed_when: false
+  when: not ansible_check_mode
+  tags: verify
+
+- name: Show Maven version
+  debug:
+    msg: &quot;{{ maven_check.stdout_lines }}&quot;
+  when: not ansible_check_mode
+  tags: verify</pre></div><div class="code file"><div class="cap">📄 build_server.yml<button class="copy">Copy</button></div><pre>---
+- name: Set up build server (Java, Maven)
+  hosts: build_servers
+  become: yes
+  roles:
+    - { role: java_role, tags: java }
+    - { role: maven_role, tags: maven }</pre></div><div class="code"><div class="cap">Check the syntax, then run<button class="copy">Copy</button></div><pre>ansible-playbook build_server.yml --syntax-check
+ansible-playbook build_server.yml</pre></div><div class="code out"><div class="cap">Expected output</div><pre>PLAY RECAP
+build-server : ok=8  changed=3  unreachable=0  failed=0</pre></div><div class="code"><div class="cap">Run it again. Nothing should change (idempotent).<button class="copy">Copy</button></div><pre>ansible-playbook build_server.yml</pre></div><div class="code out"><div class="cap">Expected output</div><pre>PLAY RECAP
+build-server : ok=8  changed=0  unreachable=0  failed=0</pre></div><div class="code"><div class="cap">Push on a branch<button class="copy">Copy</button></div><pre>git checkout -b ANS-8-java-maven-roles
+git status
+git add .
+git commit -m &quot;ANS-8 Add Java and Maven roles&quot;
+git push -u origin ANS-8-java-maven-roles</pre></div><p><code>changed=0</code> on the second run is <strong>idempotency</strong>: Ansible only changes what is not already correct.</p><h3>Screenshots <small>(commands highlighted)</small></h3><div class="shots"><figure><img loading="lazy" src="assets/screenshots/s07-create-java-role.webp" alt="Create the Java role"><figcaption>Create the Java role</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s07-java-role-files.webp" alt="Role files"><figcaption>Role files</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s07-maven-role.webp" alt="Maven role"><figcaption>Maven role</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s07-playbook-syntax-check.webp" alt="Syntax check passes"><figcaption>Syntax check passes</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s07-first-run-warning.webp" alt="First run with a harmless warning"><figcaption>First run with a harmless warning</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s07-maven-installed.webp" alt="Maven installed"><figcaption>Maven installed</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s07-first-run-recap.webp" alt="First run: changed=3"><figcaption>First run: changed=3</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s07-second-run-idempotent.webp" alt="Second run: changed=0"><figcaption>Second run: changed=0</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s07-verify-java-maven.webp" alt="Java and Maven versions on the server"><figcaption>Java and Maven versions on the server</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s07-git-status.webp" alt="git status before commit"><figcaption>git status before commit</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s07-push-java-maven.webp" alt="Push"><figcaption>Push</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s07-github-java-maven.webp" alt="Roles on GitHub"><figcaption>Roles on GitHub</figcaption></figure></div><h3>Errors and fixes</h3><table class="err"><tr><th>Problem</th><th>Fix</th></tr><tr><td>Yellow DEPRECATION warning about <code>INJECT_FACTS_AS_VARS</code></td><td>Harmless. It comes from using <code>ansible_architecture</code>. The run still works.</td></tr><tr><td><code>Could not get lock /var/lib/dpkg/lock-frontend</code></td><td>Another apt job is running on the server. Wait one minute and run again.</td></tr><tr><td><code>ansible-galaxy init</code> created extra README and tests folders</td><td>I deleted them with <code>rm -rf</code>. One README for the whole repo is enough. One of my pushes still contained them. They were removed in the clean-up step.</td></tr><tr><td>Java check shows output on stderr</td><td><code>java -version</code> prints to stderr. That is why the task prints <code>stderr_lines</code>.</td></tr></table></section><section class="card step reveal" id="s8"><div class="stephead"><span class="num">8</span><div><h2>Docker role and handler</h2><span class="pill">ANS-9</span> <span class="pill alt">ANS-9 Add Docker role</span></div></div><img class="diag" src="assets/diagrams/step-8.svg" alt="Step 8"><p class="why"><strong>Why:</strong> Docker adds two new ideas: a <strong>template</strong> for <code>daemon.json</code> and a <strong>handler</strong>. A handler is a task that runs only when another task reports a change. Docker restarts only when its config really changes.</p><div class="code"><div class="cap">Create the role<button class="copy">Copy</button></div><pre>ansible-galaxy init docker_role
+rm -rf docker_role/README.md docker_role/tests</pre></div><div class="code file"><div class="cap">📄 docker_role/defaults/main.yml<button class="copy">Copy</button></div><pre>docker_package: docker.io
+docker_users:
+  - ubuntu
+docker_log_max_size: &quot;10m&quot;
+docker_log_max_file: &quot;3&quot;</pre></div><div class="code file"><div class="cap">📄 docker_role/tasks/main.yml<button class="copy">Copy</button></div><pre>- name: Install Docker
+  apt:
+    name: &quot;{{ docker_package }}&quot;
+    state: present
+    update_cache: yes
+    cache_valid_time: 3600
+  tags: install
+
+- name: Make sure /etc/docker exists
+  file:
+    path: /etc/docker
+    state: directory
+    mode: &quot;0755&quot;
+  tags: configure
+
+- name: Copy Docker daemon config
+  template:
+    src: daemon.json.j2
+    dest: /etc/docker/daemon.json
+    mode: &quot;0644&quot;
+  notify: Restart Docker
+  tags: configure
+
+- name: Start and enable Docker
+  systemd:
+    name: docker
+    state: started
+    enabled: yes
+  tags: service
+
+- name: Add users to the docker group
+  user:
+    name: &quot;{{ item }}&quot;
+    groups: docker
+    append: yes
+  loop: &quot;{{ docker_users }}&quot;
+  tags: configure
+
+- name: Check Docker version
+  command: docker --version
+  register: docker_check
+  changed_when: false
+  when: not ansible_check_mode
+  tags: verify
+
+- name: Show Docker version
+  debug:
+    msg: &quot;{{ docker_check.stdout }}&quot;
+  when: not ansible_check_mode
+  tags: verify</pre></div><div class="code file"><div class="cap">📄 docker_role/handlers/main.yml<button class="copy">Copy</button></div><pre>- name: Restart Docker
+  systemd:
+    name: docker
+    state: restarted</pre></div><div class="code file"><div class="cap">📄 docker_role/templates/daemon.json.j2<button class="copy">Copy</button></div><pre>{
+  &quot;log-driver&quot;: &quot;json-file&quot;,
+  &quot;log-opts&quot;: {
+    &quot;max-size&quot;: &quot;{{ docker_log_max_size }}&quot;,
+    &quot;max-file&quot;: &quot;{{ docker_log_max_file }}&quot;
+  }
+}</pre></div><div class="code file"><div class="cap">📄 build_server.yml<button class="copy">Copy</button></div><pre>---
+- name: Set up build server (Java, Maven, Docker)
+  hosts: build_servers
+  become: yes
+  roles:
+    - { role: java_role, tags: java }
+    - { role: maven_role, tags: maven }
+    - { role: docker_role, tags: docker }</pre></div><div class="code"><div class="cap">Check and run<button class="copy">Copy</button></div><pre>ansible-playbook build_server.yml --syntax-check
+ansible-playbook build_server.yml</pre></div><div class="code out"><div class="cap">Expected output</div><pre>PLAY RECAP
+build-server : ok=16  changed=4  unreachable=0  failed=0
+(handler &#x27;Restart Docker&#x27; ran)</pre></div><div class="code"><div class="cap">Run again: nothing changes<button class="copy">Copy</button></div><pre>ansible-playbook build_server.yml</pre></div><div class="code out"><div class="cap">Expected output</div><pre>PLAY RECAP
+build-server : ok=15  changed=0  unreachable=0  failed=0</pre></div><h3>Handler test</h3><p>I changed one variable from the command line (<code>-e</code> has the highest priority). Docker restarted only when the file really changed.</p><div class="code"><div class="cap">1) New value: config changes, handler runs<button class="copy">Copy</button></div><pre>ansible-playbook build_server.yml --tags docker -e &quot;docker_log_max_size=20m&quot;</pre></div><div class="code"><div class="cap">2) Same value again: no change, no handler<button class="copy">Copy</button></div><pre>ansible-playbook build_server.yml --tags docker -e &quot;docker_log_max_size=20m&quot;</pre></div><div class="code"><div class="cap">3) Back to the default 10m: handler runs again<button class="copy">Copy</button></div><pre>ansible-playbook build_server.yml --tags docker</pre></div><table><tr><th>Run</th><th>Result</th><th>Handler</th></tr><tr><td>20m (first time)</td><td>changed=2</td><td>Ran</td></tr><tr><td>20m (again)</td><td>changed=0</td><td>Did not run</td></tr><tr><td>Back to 10m</td><td>changed=2</td><td>Ran</td></tr></table><div class="code"><div class="cap">Push on a branch<button class="copy">Copy</button></div><pre>git checkout -b ANS-9-docker-role
+git status
+git add .
+git commit -m &quot;ANS-9 Add Docker role&quot;
+git push -u origin ANS-9-docker-role</pre></div><h3>Screenshots <small>(commands highlighted)</small></h3><div class="shots"><figure><img loading="lazy" src="assets/screenshots/s08-create-docker-role.webp" alt="Create the Docker role"><figcaption>Create the Docker role</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s08-handler-and-template.webp" alt="Handler and template"><figcaption>Handler and template</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s08-playbook-three-roles.webp" alt="Playbook with three roles"><figcaption>Playbook with three roles</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s08-docker-first-run.webp" alt="First run"><figcaption>First run</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s08-docker-first-recap.webp" alt="First run: changed=4"><figcaption>First run: changed=4</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s08-docker-second-run.webp" alt="Second run: changed=0"><figcaption>Second run: changed=0</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s08-handler-test-20m-config.webp" alt="Handler test: config copied"><figcaption>Handler test: config copied</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s08-handler-test-20m-handler.webp" alt="Handler test: Docker restarted"><figcaption>Handler test: Docker restarted</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s08-handler-test-no-change.webp" alt="Handler test: no change, no restart"><figcaption>Handler test: no change, no restart</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s08-handler-back-to-10m.webp" alt="Back to 10m"><figcaption>Back to 10m</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s08-verify-docker.webp" alt="Docker version and daemon.json"><figcaption>Docker version and daemon.json</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s08-git-status.webp" alt="git status before commit"><figcaption>git status before commit</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s08-push-docker.webp" alt="Push"><figcaption>Push</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s08-github-docker.webp" alt="Docker role on GitHub"><figcaption>Docker role on GitHub</figcaption></figure></div><h3>Errors and fixes</h3><table class="err"><tr><th>Problem</th><th>Fix</th></tr><tr><td>Docker command needs sudo after install</td><td>The user was added to the <code>docker</code> group. Log out and log in again so the group takes effect.</td></tr><tr><td>Handler did not run</td><td>A handler runs only when its <code>notify</code> task shows <code>changed</code>. If the file is the same, it correctly does not run.</td></tr><tr><td>Variable not changing</td><td>Priority: <code>-e</code> &gt; role vars &gt; defaults. Use <code>-e</code> to override a default.</td></tr></table></section><section class="card step reveal" id="s9"><div class="stephead"><span class="num">9</span><div><h2>Test, README and merge</h2><span class="pill">ANS-10</span> <span class="pill alt">ANS-10 Add README</span></div></div><img class="diag" src="assets/diagrams/step-9.svg" alt="Step 9"><p class="why"><strong>Why:</strong> Last, I test the server by hand, write the README, and merge through a pull request so <code>main</code> has the final clean code.</p><div class="code"><div class="cap">Test on the server<button class="copy">Copy</button></div><pre>ssh -i ~/.ssh/ansible_ed25519 ubuntu@&lt;SERVER_PUBLIC_IP&gt;
+java -version
+mvn -version
+docker --version
+cat /etc/docker/daemon.json
+docker run hello-world</pre></div><div class="code out"><div class="cap">Expected output</div><pre>Hello from Docker!
+This message shows that your installation appears to be working correctly.</pre></div><div class="code"><div class="cap">Branch, write README, push<button class="copy">Copy</button></div><pre>git checkout -b ANS-10-readme
+git status
+git add README.md
+git commit -m &quot;ANS-10 Add README&quot;
+git push -u origin ANS-10-readme</pre></div><p>Create the pull request, merge it on GitHub, then:</p><div class="code"><div class="cap">Update main and clean the branch<button class="copy">Copy</button></div><pre>git checkout main
+git pull
+git branch -d ANS-10-readme</pre></div><h3>Screenshots <small>(commands highlighted)</small></h3><div class="shots"><figure><img loading="lazy" src="assets/screenshots/s09-manual-tests.webp" alt="Manual tests on the server"><figcaption>Manual tests on the server</figcaption></figure><figure><img loading="lazy" src="assets/screenshots/s09-hello-world.webp" alt="docker run hello-world"><figcaption>docker run hello-world</figcaption></figure></div><h3>Errors and fixes</h3><table class="err"><tr><th>Problem</th><th>Fix</th></tr><tr><td><code>docker run hello-world</code> says permission denied</td><td>Log out and log in again, or run <code>sudo docker run hello-world</code> once.</td></tr><tr><td><code>git branch -d</code> refuses</td><td>The PR is not merged yet. Merge on GitHub, <code>git pull</code>, then delete.</td></tr></table></section><section class="card step reveal" id="s10"><div class="stephead"><span class="num">10</span><div><h2>Clean-up</h2><span class="pill">ANS-11</span> <span class="pill alt">ANS-11 Clean up repo</span></div></div><img class="diag" src="assets/diagrams/step-10.svg" alt="Step 10"><p class="why"><strong>Why:</strong> A clean repo is part of the job. I removed everything that did not belong: reference code that was added by mistake, and the extra role READMEs and <code>tests/</code> folders made by <code>ansible-galaxy init</code>. Reference code from my course stays outside this repo.</p><div class="code"><div class="cap">Branch and remove the extra files<button class="copy">Copy</button></div><pre>git checkout -b ANS-11-cleanup
+git rm java_role/README.md maven_role/README.md docker_role/README.md
+git rm -r java_role/tests maven_role/tests docker_role/tests
+git status</pre></div><p>I also removed one extra reference folder that had been added to the repo by mistake, with <code>git rm -r &lt;folder&gt;</code>.</p><div class="code"><div class="cap">Commit, push, then merge the PR<button class="copy">Copy</button></div><pre>git commit -m &quot;ANS-11 Clean up repo&quot;
+git push -u origin ANS-11-cleanup</pre></div><div class="code"><div class="cap">After the merge<button class="copy">Copy</button></div><pre>git checkout main
+git pull
+git branch -d ANS-11-cleanup</pre></div><div class="tip">💡 Lesson: look at <code>git status</code> and <code>git ls-files</code> before pushing. Keep only code and one README.</div><h3>Errors and fixes</h3><table class="err"><tr><th>Problem</th><th>Fix</th></tr><tr><td>Extra files already pushed to GitHub</td><td>Delete them in a new branch with <code>git rm</code>, commit, and merge. Git keeps the history, but <code>main</code> becomes clean.</td></tr><tr><td>Reference code inside my repo</td><td>Keep it in a different folder outside the repo. Never <code>git add</code> it.</td></tr></table></section><section class="card reveal"><h2>Final project structure</h2><div class="code"><pre>ansible-automation/
+├── README.md
+├── ansible.cfg
+├── inventory.ini
+├── .gitignore
+├── build_server.yml
+├── java_role/    (defaults, tasks, templates)
+├── maven_role/   (defaults, tasks)
+└── docker_role/  (defaults, tasks, handlers, templates)</pre></div><p><strong>Result:</strong> Java 17, Maven 3.8 and Docker are installed by one playbook, and a second run changes nothing.</p></section></main><footer>Built step by step with Ansible, AWS, Git and Jira.</footer><script>document.querySelectorAll(".copy").forEach(b=>b.onclick=()=>{const t=b.closest(".code").querySelector("pre").innerText;navigator.clipboard&&navigator.clipboard.writeText(t);b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1400)});const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.06});document.querySelectorAll(".reveal").forEach(e=>io.observe(e));</script></body></html>
