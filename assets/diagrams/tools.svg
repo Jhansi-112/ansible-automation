@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" font-family="'Segoe UI','Ubuntu','Helvetica Neue',Arial,sans-serif">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd6ee"/><stop offset=".6" stop-color="#dff4ee"/><stop offset="1" stop-color="#fff0cf"/></linearGradient>
+<linearGradient id="dawn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7f7f1"/><stop offset=".5" stop-color="#e9f0ff"/><stop offset="1" stop-color="#fff1dd"/></linearGradient>
+<linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd09a"/><stop offset="1" stop-color="#4fae82"/></linearGradient>
+<linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6e0a0"/><stop offset="1" stop-color="#6fc28f"/></linearGradient>
+<linearGradient id="road" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6c778"/><stop offset="1" stop-color="#f3a45f"/></linearGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#23405a" flood-opacity=".22"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#23405a"/></marker>
+
+</defs>
+<style>
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(1500px)}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+@keyframes led{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-16px)}}
+@keyframes pop{0%,100%{transform:scale(.9)}50%{transform:scale(1.08)}}
+@keyframes wave{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+@keyframes ring{0%,100%{transform:rotate(0)}10%{transform:rotate(18deg)}20%{transform:rotate(-16deg)}30%{transform:rotate(12deg)}40%{transform:rotate(-8deg)}50%{transform:rotate(0)}}
+.float{animation:float 3.4s ease-in-out infinite}
+.float2{animation:float 4.2s ease-in-out infinite .6s}
+.float3{animation:float 3.8s ease-in-out infinite 1.2s}
+.bob{animation:bob 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+.flow{stroke-dasharray:10 10;animation:dash 1s linear infinite}
+.led{animation:led 1.3s infinite}
+.led2{animation:led 1.3s infinite .4s}
+.led3{animation:led 1.3s infinite .8s}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 8s linear infinite}
+.spinf{transform-box:fill-box;transform-origin:center;animation:spin 3s linear infinite}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop 2.2s ease-in-out infinite}
+.steam{animation:steam 2.4s ease-out infinite}
+.ring{transform-box:fill-box;transform-origin:50% 0;animation:ring 3s ease-in-out infinite}
+.cloud{animation:drift 60s linear infinite}
+.mono{font-family:'DejaVu Sans Mono','Consolas','Ubuntu Mono',monospace}
+
+</style>
+<rect width="1200" height="300" rx="24" fill="url(#dawn)"/><text x="600" y="46" font-size="28" font-weight="800" fill="#23405a" text-anchor="middle" class="" >Tools used in this project</text><g transform="translate(261.59999999999997,120)"><g class="float"><rect x="-52.89" y="-18" width="105.78" height="36" rx="18" fill="#ff7a59" stroke="#23405a" stroke-width="3" /><text x="0" y="6.12" font-size="17" font-weight="700" fill="#fff" text-anchor="middle" class="" >Ansible</text></g></g><g transform="translate(386.4,120)"><g class="float2"><rect x="-52.89" y="-18" width="105.78" height="36" rx="18" fill="#ff9f43" stroke="#23405a" stroke-width="3" /><text x="0" y="6.12" font-size="17" font-weight="700" fill="#fff" text-anchor="middle" class="" >AWS EC2</text></g></g><g transform="translate(537.2,120)"><g class="float3"><rect x="-79.24000000000001" y="-18" width="158.48000000000002" height="36" rx="18" fill="#e95420" stroke="#23405a" stroke-width="3" /><text x="0" y="6.12" font-size="17" font-weight="700" fill="#fff" text-anchor="middle" class="" >Ubuntu 24.04</text></g></g><g transform="translate(677.6,120)"><g class="float"><rect x="-42.35" y="-18" width="84.7" height="36" rx="18" fill="#1f8fa6" stroke="#23405a" stroke-width="3" /><text x="0" y="6.12" font-size="17" font-weight="700" fill="#fff" text-anchor="middle" class="" >WSL 2</text></g></g><g transform="translate(771.2,120)"><g class="float2"><rect x="-31.810000000000002" y="-18" width="63.620000000000005" height="36" rx="18" fill="#2b3a47" stroke="#23405a" stroke-width="3" /><text x="0" y="6.12" font-size="17" font-weight="700" fill="#fff" text-anchor="middle" class="" >Git</text></g></g><g transform="translate(870.0000000000001,120)"><g class="float3"><rect x="-47.620000000000005" y="-18" width="95.24000000000001" height="36" rx="18" fill="#4a5b6a" stroke="#23405a" stroke-width="3" /><text x="0" y="6.12" font-size="17" font-weight="700" fill="#fff" text-anchor="middle" class="" >GitHub</text></g></g><g transform="translate(974.0,120)"><g class="float"><rect x="-37.08" y="-18" width="74.16" height="36" rx="18" fill="#3b7bf0" stroke="#23405a" stroke-width="3" /><text x="0" y="6.12" font-size="17" font-weight="700" fill="#fff" text-anchor="middle" class="" >Jira</text></g></g><g transform="translate(277.2,200)"><g class="float2"><rect x="-52.89" y="-18" width="105.78" height="36" rx="18" fill="#2b8ad8" stroke="#23405a" stroke-width="3" /><text x="0" y="6.12" font-size="17" font-weight="700" fill="#fff" text-anchor="middle" class="" >VS Code</text></g></g><g transform="translate(417.6,200)"><g class="float3"><rect x="-68.7" y="-18" width="137.4" height="36" rx="18" fill="#f0a232" stroke="#23405a" stroke-width="3" /><text x="0" y="6.12" font-size="17" font-weight="700" fill="#fff" text-anchor="middle" class="" >OpenJDK 17</text></g></g><g transform="translate(547.6,200)"><g class="float"><rect x="-42.35" y="-18" width="84.7" height="36" rx="18" fill="#d9455f" stroke="#23405a" stroke-width="3" /><text x="0" y="6.12" font-size="17" font-weight="700" fill="#fff" text-anchor="middle" class="" >Maven</text></g></g><g transform="translate(656.8000000000001,200)"><g class="float2"><rect x="-47.620000000000005" y="-18" width="95.24000000000001" height="36" rx="18" fill="#2f9be6" stroke="#23405a" stroke-width="3" /><text x="0" y="6.12" font-size="17" font-weight="700" fill="#fff" text-anchor="middle" class="" >Docker</text></g></g><g transform="translate(771.2,200)"><g class="float3"><rect x="-47.620000000000005" y="-18" width="95.24000000000001" height="36" rx="18" fill="#8a5a3c" stroke="#23405a" stroke-width="3" /><text x="0" y="6.12" font-size="17" font-weight="700" fill="#fff" text-anchor="middle" class="" >Jinja2</text></g></g><g transform="translate(875.1999999999999,200)"><g class="float"><rect x="-37.08" y="-18" width="74.16" height="36" rx="18" fill="#6c8a3e" stroke="#23405a" stroke-width="3" /><text x="0" y="6.12" font-size="17" font-weight="700" fill="#fff" text-anchor="middle" class="" >YAML</text></g></g><g transform="translate(963.6,200)"><g class="float2"><rect x="-31.810000000000002" y="-18" width="63.620000000000005" height="36" rx="18" fill="#8b7cf6" stroke="#23405a" stroke-width="3" /><text x="0" y="6.12" font-size="17" font-weight="700" fill="#fff" text-anchor="middle" class="" >SSH</text></g></g><text x="600" y="272" font-size="15" font-weight="600" fill="#456" text-anchor="middle" class="" >All of them are free or have a free tier</text></svg>

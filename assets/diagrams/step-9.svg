@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 320" width="1100" height="320" font-family="'Segoe UI','Ubuntu','Helvetica Neue',Arial,sans-serif">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd6ee"/><stop offset=".6" stop-color="#dff4ee"/><stop offset="1" stop-color="#fff0cf"/></linearGradient>
+<linearGradient id="dawn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7f7f1"/><stop offset=".5" stop-color="#e9f0ff"/><stop offset="1" stop-color="#fff1dd"/></linearGradient>
+<linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd09a"/><stop offset="1" stop-color="#4fae82"/></linearGradient>
+<linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6e0a0"/><stop offset="1" stop-color="#6fc28f"/></linearGradient>
+<linearGradient id="road" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6c778"/><stop offset="1" stop-color="#f3a45f"/></linearGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#23405a" flood-opacity=".22"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#23405a"/></marker>
+
+</defs>
+<style>
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(1500px)}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+@keyframes led{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-16px)}}
+@keyframes pop{0%,100%{transform:scale(.9)}50%{transform:scale(1.08)}}
+@keyframes wave{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+@keyframes ring{0%,100%{transform:rotate(0)}10%{transform:rotate(18deg)}20%{transform:rotate(-16deg)}30%{transform:rotate(12deg)}40%{transform:rotate(-8deg)}50%{transform:rotate(0)}}
+.float{animation:float 3.4s ease-in-out infinite}
+.float2{animation:float 4.2s ease-in-out infinite .6s}
+.float3{animation:float 3.8s ease-in-out infinite 1.2s}
+.bob{animation:bob 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+.flow{stroke-dasharray:10 10;animation:dash 1s linear infinite}
+.led{animation:led 1.3s infinite}
+.led2{animation:led 1.3s infinite .4s}
+.led3{animation:led 1.3s infinite .8s}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 8s linear infinite}
+.spinf{transform-box:fill-box;transform-origin:center;animation:spin 3s linear infinite}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop 2.2s ease-in-out infinite}
+.steam{animation:steam 2.4s ease-out infinite}
+.ring{transform-box:fill-box;transform-origin:50% 0;animation:ring 3s ease-in-out infinite}
+.cloud{animation:drift 60s linear infinite}
+.mono{font-family:'DejaVu Sans Mono','Consolas','Ubuntu Mono',monospace}
+
+</style>
+<rect width="1100" height="320" rx="24" fill="url(#dawn)"/><g transform="translate(34,34)"><circle r="24" fill="#ff7a59" stroke="#23405a" stroke-width="3.5"/><text x="0" y="8" font-size="24" font-weight="800" fill="#fff" text-anchor="middle" class="" >9</text></g><text x="70" y="32" font-size="26" font-weight="800" fill="#23405a" text-anchor="start" class="" >Test, README, merge</text><text x="70" y="56" font-size="15" font-weight="500" fill="#456" text-anchor="start" class="" >Hello from Docker, then branch → pull request → main</text><g transform="translate(150,205) scale(0.85)"><g class="float2"><ellipse cx="0" cy="36" rx="62" ry="8" fill="#23405a" opacity=".13"/><rect x="-52" y="-88" width="104" height="122" rx="14" fill="#ffffff" stroke="#23405a" stroke-width="4" filter="url(#sh)"/><rect x="-52" y="-88" width="104" height="30" rx="14" fill="#ff9f43" stroke="#23405a" stroke-width="4"/><g class="eye"><circle cx="-14.0" cy="-72" r="8" fill="#fff" stroke="#23405a" stroke-width="2"/><circle cx="-14.0" cy="-72" r="3.6" fill="#23405a"/></g><g class="eye"><circle cx="14.0" cy="-72" r="8" fill="#fff" stroke="#23405a" stroke-width="2"/><circle cx="14.0" cy="-72" r="3.6" fill="#23405a"/></g><path d="M-8.0,-61 q8.0,9.6 16,0" fill="none" stroke="#23405a" stroke-width="3" stroke-linecap="round"/><rect x="-40" y="-46" width="80" height="18" rx="6" fill="#e6eef5" stroke="#23405a" stroke-width="2.5" /><circle cx="26" cy="-37" r="4.5" fill="#2fb996" class="led"/><rect x="-32" y="-40" width="34" height="6" rx="3" fill="#b4c7d6"/><rect x="-40" y="-20" width="80" height="18" rx="6" fill="#e6eef5" stroke="#23405a" stroke-width="2.5" /><circle cx="26" cy="-11" r="4.5" fill="#2fb996" class="led2"/><rect x="-32" y="-14" width="34" height="6" rx="3" fill="#b4c7d6"/><rect x="-40" y="6" width="80" height="18" rx="6" fill="#e6eef5" stroke="#23405a" stroke-width="2.5" /><circle cx="26" cy="15" r="4.5" fill="#2fb996" class="led3"/><rect x="-32" y="12" width="34" height="6" rx="3" fill="#b4c7d6"/></g></g><g transform="translate(330,150)"><g class="float"><rect x="-80" y="-30" width="200" height="60" rx="16" fill="#fff" stroke="#2f9be6" stroke-width="3.5" /><text x="20" y="6" font-size="17" font-weight="800" fill="#2f9be6" text-anchor="middle" class="" >Hello from Docker!</text></g></g><g transform="translate(260,215) scale(0.8)"><g class="bob"><rect x="-30" y="-22" width="17" height="12" rx="2" fill="#fff" stroke="#23405a" stroke-width="2.5"/><rect x="-10" y="-22" width="17" height="12" rx="2" fill="#fff" stroke="#23405a" stroke-width="2.5"/><rect x="10" y="-22" width="17" height="12" rx="2" fill="#fff" stroke="#23405a" stroke-width="2.5"/><rect x="-20" y="-8" width="17" height="12" rx="2" fill="#fff" stroke="#23405a" stroke-width="2.5"/><rect x="0" y="-8" width="17" height="12" rx="2" fill="#fff" stroke="#23405a" stroke-width="2.5"/><rect x="-10" y="6" width="17" height="12" rx="2" fill="#fff" stroke="#23405a" stroke-width="2.5"/><path d="M-42,-4 h76 q8,0 8,10 q-4,22 -34,26 h-30 q-22,0 -20,-36 z" fill="#2f9be6" stroke="#23405a" stroke-width="3.5" stroke-linejoin="round"/><circle cx="-14" cy="12" r="3" fill="#fff"/><circle cx="2" cy="14" r="3" fill="#fff"/><circle cx="18" cy="12" r="3" fill="#fff"/></g></g><text x="330" y="260" font-size="14" font-weight="700" fill="#456" text-anchor="middle" class="mono" >docker run hello-world</text><line x1="520" y1="215" x2="1040" y2="215" stroke="#23405a" stroke-width="6"/><text x="520" y="248" font-size="15" font-weight="800" fill="#23405a">main</text><circle cx="560" cy="215" r="11" fill="#2b3a47" stroke="#23405a" stroke-width="3"/><circle cx="700" cy="215" r="11" fill="#2b3a47" stroke="#23405a" stroke-width="3"/><circle cx="980" cy="215" r="11" fill="#2b3a47" stroke="#23405a" stroke-width="3"/><path d="M700,215 C730,215 740,140 780,140 L880,140 C920,140 930,215 980,215" fill="none" stroke="#ff7a59" stroke-width="6" stroke-linecap="round"/><circle cx="790" cy="140" r="11" fill="#ff7a59" stroke="#23405a" stroke-width="3"/><circle cx="840" cy="140" r="11" fill="#ff7a59" stroke="#23405a" stroke-width="3"/><text x="815" y="112" font-size="14" font-weight="800" fill="#ff7a59" text-anchor="middle" class="" >feature branch · ANS-10</text><text x="985" y="252" font-size="14" font-weight="800" fill="#14705a" text-anchor="middle" class="" >merged PR</text><g><g><circle r="9" fill="#ffc94d" stroke="#23405a" stroke-width="3"/></g><animateMotion dur="5s" repeatCount="indefinite" path="M700,215 C730,215 740,140 780,140 L880,140 C920,140 930,215 980,215 L1040,215"/></g><g transform="translate(1050,160) scale(0.9)"><g class="pop"><circle r="22" fill="#2fb996" stroke="#23405a" stroke-width="3.5"/><path d="M-10,0 l7,8 l14,-16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g><text x="1050" y="200" font-size="14" font-weight="800" fill="#14705a" text-anchor="middle" class="" >Done</text></svg>

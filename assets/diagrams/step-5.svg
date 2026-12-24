@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" width="1100" height="300" font-family="'Segoe UI','Ubuntu','Helvetica Neue',Arial,sans-serif">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd6ee"/><stop offset=".6" stop-color="#dff4ee"/><stop offset="1" stop-color="#fff0cf"/></linearGradient>
+<linearGradient id="dawn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7f7f1"/><stop offset=".5" stop-color="#e9f0ff"/><stop offset="1" stop-color="#fff1dd"/></linearGradient>
+<linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd09a"/><stop offset="1" stop-color="#4fae82"/></linearGradient>
+<linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6e0a0"/><stop offset="1" stop-color="#6fc28f"/></linearGradient>
+<linearGradient id="road" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6c778"/><stop offset="1" stop-color="#f3a45f"/></linearGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#23405a" flood-opacity=".22"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#23405a"/></marker>
+
+</defs>
+<style>
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(1500px)}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+@keyframes led{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-16px)}}
+@keyframes pop{0%,100%{transform:scale(.9)}50%{transform:scale(1.08)}}
+@keyframes wave{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+@keyframes ring{0%,100%{transform:rotate(0)}10%{transform:rotate(18deg)}20%{transform:rotate(-16deg)}30%{transform:rotate(12deg)}40%{transform:rotate(-8deg)}50%{transform:rotate(0)}}
+.float{animation:float 3.4s ease-in-out infinite}
+.float2{animation:float 4.2s ease-in-out infinite .6s}
+.float3{animation:float 3.8s ease-in-out infinite 1.2s}
+.bob{animation:bob 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+.flow{stroke-dasharray:10 10;animation:dash 1s linear infinite}
+.led{animation:led 1.3s infinite}
+.led2{animation:led 1.3s infinite .4s}
+.led3{animation:led 1.3s infinite .8s}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 8s linear infinite}
+.spinf{transform-box:fill-box;transform-origin:center;animation:spin 3s linear infinite}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop 2.2s ease-in-out infinite}
+.steam{animation:steam 2.4s ease-out infinite}
+.ring{transform-box:fill-box;transform-origin:50% 0;animation:ring 3s ease-in-out infinite}
+.cloud{animation:drift 60s linear infinite}
+.mono{font-family:'DejaVu Sans Mono','Consolas','Ubuntu Mono',monospace}
+
+</style>
+<rect width="1100" height="300" rx="24" fill="url(#dawn)"/><g transform="translate(34,34)"><circle r="24" fill="#ff7a59" stroke="#23405a" stroke-width="3.5"/><text x="0" y="8" font-size="24" font-weight="800" fill="#fff" text-anchor="middle" class="" >5</text></g><text x="70" y="32" font-size="26" font-weight="800" fill="#23405a" text-anchor="start" class="" >Config files</text><text x="70" y="56" font-size="15" font-weight="500" fill="#456" text-anchor="start" class="" >ansible.cfg, inventory.ini and .gitignore, then a small push</text><g transform="translate(560,185) scale(1.25)"><path d="M-75.0,-32.0 q0,-10 10,-10 h40 l12,12 h88 q10,0 10,10 v62 q0,10 -10,10 h-130 q-10,0 -10,-10 z" fill="#ffc94d" stroke="#23405a" stroke-width="3.5" filter="url(#sh)"/><text x="0" y="28.0" font-size="15" font-weight="700" fill="#23405a" text-anchor="middle" class="mono" >ansible-automation</text></g><g><g><g transform="translate(0,0) scale(1)"><g class=""><rect x="-65.0" y="-17.0" width="130" height="34" rx="8" fill="#fff" stroke="#23405a" stroke-width="3" filter="url(#sh)"/><path d="M51.0,-17.0 v10 h10" fill="#fff" fill-opacity=".6" stroke="#23405a" stroke-width="2"/><text x="0" y="5" font-size="14" font-weight="700" fill="#23405a" text-anchor="middle" class="mono" >ansible.cfg</text></g></g></g><animateTransform attributeName="transform" type="translate" values="180,60;180,150;180,150" keyTimes="0;.5;1" dur="4.2s" begin="0.0s" repeatCount="indefinite"/></g><g><g><g transform="translate(0,0) scale(1)"><g class=""><rect x="-65.0" y="-17.0" width="130" height="34" rx="8" fill="#e6f7f1" stroke="#23405a" stroke-width="3" filter="url(#sh)"/><path d="M51.0,-17.0 v10 h10" fill="#fff" fill-opacity=".6" stroke="#23405a" stroke-width="2"/><text x="0" y="5" font-size="14" font-weight="700" fill="#23405a" text-anchor="middle" class="mono" >inventory.ini</text></g></g></g><animateTransform attributeName="transform" type="translate" values="340,60;340,150;340,150" keyTimes="0;.5;1" dur="4.2s" begin="0.5s" repeatCount="indefinite"/></g><g><g><g transform="translate(0,0) scale(1)"><g class=""><rect x="-65.0" y="-17.0" width="130" height="34" rx="8" fill="#fff4c9" stroke="#23405a" stroke-width="3" filter="url(#sh)"/><path d="M51.0,-17.0 v10 h10" fill="#fff" fill-opacity=".6" stroke="#23405a" stroke-width="2"/><text x="0" y="5" font-size="14" font-weight="700" fill="#23405a" text-anchor="middle" class="mono" >.gitignore</text></g></g></g><animateTransform attributeName="transform" type="translate" values="500,60;500,150;500,150" keyTimes="0;.5;1" dur="4.2s" begin="1.0s" repeatCount="indefinite"/></g><g transform="translate(900,170)"><g class="pulse"><path d="M0,-44 L40,-28 V8 C40,30 18,44 0,52 C-18,44 -40,30 -40,8 V-28 z" fill="#ff7a59" stroke="#23405a" stroke-width="4"/><path d="M-14,-4 l28,28 M14,-4 l-28,28" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g></g><g><g><g transform="translate(0,0) scale(0.9) rotate(0)"><g class=""><circle cx="-18" cy="0" r="14" fill="#ffc94d" stroke="#23405a" stroke-width="3"/><circle cx="-20" cy="0" r="5" fill="#fff" stroke="#23405a" stroke-width="2"/><path d="M-4,0 L34,0 M24,0 L24,10 M32,0 L32,8" stroke="#23405a" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M-4,0 L34,0 M24,0 L24,10 M32,0 L32,8" stroke="#ffc94d" stroke-width="2" stroke-linecap="round" fill="none"/></g></g></g><animateMotion dur="3s" repeatCount="indefinite" path="M1040,150 L945,150 L1010,120 L1040,100" keyTimes="0;.5;.75;1" calcMode="linear"/></g><text x="900" y="250" font-size="14" font-weight="700" fill="#ff7a59" text-anchor="middle" class="" >.gitignore blocks *.pem &amp; keys</text><rect x="430.0" y="256.0" width="260" height="28" rx="14.0" fill="#3b7bf0" stroke="#23405a" stroke-width="3" /><text x="560" y="274.55" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" class="" >ANS-6 Add Ansible config files</text></svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 360" width="1100" height="360" font-family="'Segoe UI','Ubuntu','Helvetica Neue',Arial,sans-serif">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd6ee"/><stop offset=".6" stop-color="#dff4ee"/><stop offset="1" stop-color="#fff0cf"/></linearGradient>
+<linearGradient id="dawn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7f7f1"/><stop offset=".5" stop-color="#e9f0ff"/><stop offset="1" stop-color="#fff1dd"/></linearGradient>
+<linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd09a"/><stop offset="1" stop-color="#4fae82"/></linearGradient>
+<linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6e0a0"/><stop offset="1" stop-color="#6fc28f"/></linearGradient>
+<linearGradient id="road" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6c778"/><stop offset="1" stop-color="#f3a45f"/></linearGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#23405a" flood-opacity=".22"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#23405a"/></marker>
+
+</defs>
+<style>
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(1500px)}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+@keyframes led{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-16px)}}
+@keyframes pop{0%,100%{transform:scale(.9)}50%{transform:scale(1.08)}}
+@keyframes wave{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+@keyframes ring{0%,100%{transform:rotate(0)}10%{transform:rotate(18deg)}20%{transform:rotate(-16deg)}30%{transform:rotate(12deg)}40%{transform:rotate(-8deg)}50%{transform:rotate(0)}}
+.float{animation:float 3.4s ease-in-out infinite}
+.float2{animation:float 4.2s ease-in-out infinite .6s}
+.float3{animation:float 3.8s ease-in-out infinite 1.2s}
+.bob{animation:bob 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+.flow{stroke-dasharray:10 10;animation:dash 1s linear infinite}
+.led{animation:led 1.3s infinite}
+.led2{animation:led 1.3s infinite .4s}
+.led3{animation:led 1.3s infinite .8s}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 8s linear infinite}
+.spinf{transform-box:fill-box;transform-origin:center;animation:spin 3s linear infinite}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop 2.2s ease-in-out infinite}
+.steam{animation:steam 2.4s ease-out infinite}
+.ring{transform-box:fill-box;transform-origin:50% 0;animation:ring 3s ease-in-out infinite}
+.cloud{animation:drift 60s linear infinite}
+.mono{font-family:'DejaVu Sans Mono','Consolas','Ubuntu Mono',monospace}
+
+</style>
+<rect width="1100" height="360" rx="24" fill="url(#dawn)"/><g transform="translate(34,34)"><circle r="24" fill="#ff7a59" stroke="#23405a" stroke-width="3.5"/><text x="0" y="8" font-size="24" font-weight="800" fill="#fff" text-anchor="middle" class="" >8</text></g><text x="70" y="32" font-size="26" font-weight="800" fill="#23405a" text-anchor="start" class="" >Docker role + handler</text><text x="70" y="56" font-size="15" font-weight="500" fill="#456" text-anchor="start" class="" >The handler restarts Docker only when daemon.json really changes</text><rect x="40" y="86" width="1020" height="120" rx="18" fill="#ffffffb0" stroke="#ff7a59" stroke-width="3" /><text x="60" y="112" font-size="16" font-weight="800" fill="#ff7a59" text-anchor="start" class="" >Lane A: value changed (10m → 20m)</text><g transform="translate(150,160) scale(1.0)"><g class=""><rect x="-80.0" y="-17.0" width="160" height="34" rx="8" fill="#fff4c9" stroke="#23405a" stroke-width="3" filter="url(#sh)"/><path d="M66.0,-17.0 v10 h10" fill="#fff" fill-opacity=".6" stroke="#23405a" stroke-width="2"/><text x="0" y="5" font-size="14" font-weight="700" fill="#23405a" text-anchor="middle" class="mono" >daemon.json.j2</text></g></g><path d="M240,160 L330,160" fill="none" stroke="#23405a" stroke-width="4" stroke-linecap="round" marker-end="url(#ar)" class="flow"/><rect x="340.0" y="142.0" width="120" height="36" rx="18.0" fill="#ff7a59" stroke="#23405a" stroke-width="3" /><text x="400" y="165.6" font-size="16" font-weight="700" fill="#fff" text-anchor="middle" class="" >changed</text><path d="M465,160 L560,160" fill="none" stroke="#23405a" stroke-width="4" stroke-linecap="round" marker-end="url(#ar)" class="flow"/><text x="512" y="148" font-size="13" font-weight="700" fill="#456" text-anchor="middle" class="" >notify</text><g transform="translate(610,142)"><g class="ring"><path d="M0,-30 q-26,0 -26,28 v18 l-8,12 h68 l-8,-12 v-18 q0,-28 -26,-28 z" fill="#ffc94d" stroke="#23405a" stroke-width="3.5"/><circle cx="0" cy="38" r="6" fill="#23405a"/></g></g><text x="610" y="200" font-size="14" font-weight="700" fill="#23405a" text-anchor="middle" class="" >handler</text><path d="M660,160 L760,160" fill="none" stroke="#23405a" stroke-width="4" stroke-linecap="round" marker-end="url(#ar)" class="flow"/><g transform="translate(830,160)"><g class="spinf"><circle r="26" fill="none" stroke="#2f9be6" stroke-width="7" stroke-dasharray="40 24" stroke-linecap="round"/></g></g><g transform="translate(830,160) scale(0.55)"><g class=""><rect x="-30" y="-22" width="17" height="12" rx="2" fill="#fff" stroke="#23405a" stroke-width="2.5"/><rect x="-10" y="-22" width="17" height="12" rx="2" fill="#fff" stroke="#23405a" stroke-width="2.5"/><rect x="10" y="-22" width="17" height="12" rx="2" fill="#fff" stroke="#23405a" stroke-width="2.5"/><rect x="-20" y="-8" width="17" height="12" rx="2" fill="#fff" stroke="#23405a" stroke-width="2.5"/><rect x="0" y="-8" width="17" height="12" rx="2" fill="#fff" stroke="#23405a" stroke-width="2.5"/><rect x="-10" y="6" width="17" height="12" rx="2" fill="#fff" stroke="#23405a" stroke-width="2.5"/><path d="M-42,-4 h76 q8,0 8,10 q-4,22 -34,26 h-30 q-22,0 -20,-36 z" fill="#2f9be6" stroke="#23405a" stroke-width="3.5" stroke-linejoin="round"/><circle cx="-14" cy="12" r="3" fill="#fff"/><circle cx="2" cy="14" r="3" fill="#fff"/><circle cx="18" cy="12" r="3" fill="#fff"/></g></g><text x="940" y="155" font-size="16" font-weight="800" fill="#2f9be6" text-anchor="middle" class="" >Restart Docker</text><text x="940" y="176" font-size="13" font-weight="600" fill="#456" text-anchor="middle" class="" >(runs once)</text><rect x="40" y="222" width="1020" height="120" rx="18" fill="#ffffffb0" stroke="#2fb996" stroke-width="3" /><text x="60" y="248" font-size="16" font-weight="800" fill="#14705a" text-anchor="start" class="" >Lane B: same value again (20m → 20m)</text><g transform="translate(150,296) scale(1.0)"><g class=""><rect x="-80.0" y="-17.0" width="160" height="34" rx="8" fill="#fff4c9" stroke="#23405a" stroke-width="3" filter="url(#sh)"/><path d="M66.0,-17.0 v10 h10" fill="#fff" fill-opacity=".6" stroke="#23405a" stroke-width="2"/><text x="0" y="5" font-size="14" font-weight="700" fill="#23405a" text-anchor="middle" class="mono" >daemon.json.j2</text></g></g><path d="M240,296 L330,296" fill="none" stroke="#23405a" stroke-width="4" stroke-linecap="round" marker-end="url(#ar)" class="flow"/><rect x="340.0" y="278.0" width="120" height="36" rx="18.0" fill="#2fb996" stroke="#23405a" stroke-width="3" /><text x="400" y="301.6" font-size="16" font-weight="700" fill="#fff" text-anchor="middle" class="" >ok</text><path d="M465,296 L560,296" fill="none" stroke="#9bb" stroke-width="4" stroke-linecap="round"  class="flow"/><g transform="translate(610,278)" opacity=".55"><path d="M0,-30 q-26,0 -26,28 v18 l-8,12 h68 l-8,-12 v-18 q0,-28 -26,-28 z" fill="#d7dee4" stroke="#23405a" stroke-width="3.5"/><circle cx="0" cy="38" r="6" fill="#23405a"/></g><text x="610" y="338" font-size="14" font-weight="700" fill="#456" text-anchor="middle" class="" >no notify</text><text x="840" y="300" font-size="17" font-weight="800" fill="#14705a" text-anchor="middle" class="" >Docker is left alone  ·  changed=0</text></svg>
