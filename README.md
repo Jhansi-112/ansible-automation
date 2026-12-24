@@ -10,6 +10,20 @@
 
 </div>
 
+## Highlights
+
+| | |
+|---|---|
+| **Goal** | Turn a blank Ubuntu EC2 server into a Java 17, Maven and Docker build server with one command |
+| **Result** | Server ready with one playbook. A second run shows `changed=0` (idempotent) |
+| **Skills shown** | Ansible roles, Jinja2 templates, handlers, tags, variables, inventory, SSH key security |
+| **Cloud and OS** | AWS EC2, Ubuntu 24.04, WSL 2 |
+| **Team workflow** | Jira tickets, Git branches, short commits, pull requests |
+| **Safe by design** | Own ed25519 key, `.gitignore` for secrets, no passwords or keys in the repo |
+| **Proof** | 40 screenshots with commands highlighted, plus every error and its fix |
+
+**Run it:** `ansible-playbook build_server.yml` (see [Run it yourself](#run-it-yourself-in-5-minutes))
+
 ## Contents
 
 1. [Project overview](#project-overview)
