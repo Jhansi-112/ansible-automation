@@ -12,7 +12,7 @@
 
 ## Contents
 
-1. [About](#about)
+1. [Project overview](#project-overview)
 2. [Tools used](#tools-used)
 3. [Architecture](#architecture)
 4. [Project flow](#project-flow)
@@ -22,18 +22,34 @@
 8. [Final project structure](#final-project-structure)
 9. [Run it yourself in 5 minutes](#run-it-yourself-in-5-minutes)
 
-## About
+## Project overview
 
-I am an early-career DevOps / SRE engineer. This project is my hands-on practice of **configuration management**: I use **Ansible** from a WSL Ubuntu laptop to set up an **AWS EC2** server as a build server with **Java 17, Maven and Docker**.
+### The problem
 
-I worked like a real DevOps team:
+A new server is empty. To use it as a build server, someone must log in and install Java, Maven and Docker by hand, then set them up. Doing this by hand is slow. It is easy to forget a step, and two servers never end up exactly the same.
 
-- Every step was a **Jira ticket** assigned to me, inside one Epic.
-- Every ticket had its own **Git branch**, a short **commit message** with the ticket number, and a **pull request**.
-- I proved each step with a screenshot, and I kept a note of every error and how I fixed it.
-- Secrets (keys, tokens, IP addresses) are never in the repo. `.gitignore` blocks them.
+### The idea: configuration management
 
-**What you can learn here:** SSH keys, Ansible inventory and config, roles, templates, handlers, tags, idempotency, and a clean Git + Jira workflow.
+With **configuration management**, you write down how the server should look, in files. A tool reads the files and makes the server match. The files live in Git, so every change is saved, reviewed and can be repeated.
+
+### The solution: Ansible
+
+**Ansible** is a free automation tool. It runs on one machine (the control node), logs in to other servers over **SSH**, and changes only what is not already correct. Nothing needs to be installed on the server first.
+
+### What this project builds
+
+- One playbook, `build_server.yml`, that turns a blank **Ubuntu 24.04 EC2** server into a **build server**.
+- Three roles: **Java 17**, **Maven** and **Docker**. Docker uses a template and a handler.
+- A safe setup: own SSH key, and `.gitignore` blocks keys and secrets.
+- A real team workflow: every step is a **Jira ticket**, a **Git branch**, a short **commit** and a **pull request**.
+
+### Result
+
+One command sets up the whole server. Run it again and nothing changes (`changed=0`). That is **idempotency**.
+
+### What you will learn
+
+SSH keys, Ansible inventory and config, roles, templates, handlers, tags, idempotency, and a clean Git + Jira workflow.
 
 ## Tools used
 
